@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Юнин Иван Игоревич</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrapper">Список задач</div>
+    </header>
+    <div class="wrapper">
+        <div class="create-task-panel">
+            <h2>Новая задача</h2>
+            <div class="input-container">
+                <label>
+                    <input type="text" class="task-field" placeholder="Название задачи..." />
+                </label>
+                <button class="create-btn">
+                    Добавить
+                </button>
+            </div>
+        </div>
+        <div class="board-columns">
+            <div class="pending-column">
+                <div class="column-title pending">Бэклог</div>
+                <ul class="items-list">
+                    <li class="task-card">Выучить JS</li>
+                    <li class="task-card">Выучить React</li>
+                    <li class="task-card">Сделать домашку</li>
+                </ul>
+            </div>
+            <div class="active-column">
+                <div class="column-title active">В процессе</div>
+                <ul class="items-list">
+                    <li class="task-card">Выпить смузи</li>
+                    <li class="task-card">Попить воды</li>
+                </ul>
+            </div>
+            <div class="completed-column">
+                <div class="column-title completed">Готово</div>
+                <ul class="items-list">
+                    <li class="task-card">Позвонить маме</li>
+                    <li class="task-card">Погладить кота</li>
+                </ul>
+            </div>
+            <div class="deleted-column">
+                <div class="column-title deleted">Корзина</div>
+                <ul class="items-list">
+                    <li class="task-card">Сходить погулять</li>
+                    <li class="task-card">Прочитать Войну и Мир</li>
+                </ul>
+                <button class="empty-btn">
+                    Очистить
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
