@@ -93,22 +93,22 @@ header .wrapper {
     width: fit-content;
 }
 
-.pending {
+.backlog {
     background-color: #fc96e6;
     color: #000000;
 }
 
-.active {
+.processing {
     background-color: #fc3029;
     color: #000000;
 }
 
-.completed {
+.done {
     background-color: #43faae;
     color: #000000;
 }
 
-.deleted {
+.trash {
     background-color: #faf737;
     color: #000000;
 }
@@ -121,19 +121,19 @@ header .wrapper {
     transition: transform 0.2s ease;
 }
 
-.pending-column .task-card {
+.backlog-column .task-card {
     border-left: 6px solid #fc96e6;
 }
 
-.active-column .task-card {
+.processing-column .task-card {
     border-left: 6px solid #fc3029;
 }
 
-.completed-column .task-card {
+.done-column .task-card {
     border-left: 6px solid #43faae;
 }
 
-.deleted-column .task-card {
+.trash-column .task-card {
     border-left: 6px solid #faf737;
 }
 

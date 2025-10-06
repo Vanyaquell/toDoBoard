@@ -1,17 +1,22 @@
 import { createElement } from '../framework/render.js';
 
-function createTaskList() {
+function createTaskList(StatusType, StatusTitle) {
     return (`        
-    <div class="pending-column">
-    <div class="column-title pending">Бэклог</div>
+    <div class="${StatusType}-column">
+    <div class="column-title ${StatusType}">${StatusTitle}</div>
     <ul class="items-list">
     <ul>`
     );
 }
 
 export default class TaskListComponent {
+
+    constructor(StatusType, StatusTitle) {
+        this.StatusType = StatusType;
+        this.StatusTitle = StatusTitle;
+    }
     getTemplate() {
-        return createTaskList();
+        return createTaskList(this.StatusType, this.StatusTitle);
     }
 
     getElement() {
