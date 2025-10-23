@@ -9,13 +9,24 @@ const bodyContainer = document.querySelector('.board-app');
 const formContainer = document.querySelector('.wrapper');
 const boardContainer = document.querySelector('.wrapper');
 const tasksModel = new TasksModel();
-const trashbutton = new TrashButtonComponent();
+const trashbutton = new TrashButtonComponent(handleClearButton);
 const tasksBoardPresenter = new TasksBoardPresenter(boardContainer, tasksModel, trashbutton);
 
+const formAddTaskComponent = new FormAddTaskComponent(
+    handleNewTaskButtonClick
+);
 
+function handleNewTaskButtonClick() {
+    tasksBoardPresenter.createTask();
+}
+
+
+function handleClearButton() {
+    tasksBoardPresenter.removeTask();
+}
 
 render(new HeaderComponent(), bodyContainer, RenderPosition.BEFOREBEGIN);
-render(new FormAddTaskComponent(), formContainer);
+render(formAddTaskComponent, formContainer);
 
 tasksBoardPresenter.init();
 

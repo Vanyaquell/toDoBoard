@@ -5,7 +5,7 @@ import { AbstractComponent } from '../framework/view/abstract-component.js';
 
 function createTrashButtonComponentTemplate() {
     return (
-        `    <button class="empty-btn">
+        `    <button type = "submit" class="empty-btn">
         Очистить
     </button>`
     );
@@ -13,6 +13,20 @@ function createTrashButtonComponentTemplate() {
 
 
 export default class TrashButtonComponent extends AbstractComponent {
+
+    #handleClick = null;
+
+    constructor(onClick) {
+        super();
+        this.#handleClick = onClick;
+        this.element.addEventListener('click', this.#clickHandler);
+    }
+
+    #clickHandler = (evt) => {
+        evt.preventDefault();
+        this.#handleClick();
+    };
+
     get template() {
         return createTrashButtonComponentTemplate();
     }
