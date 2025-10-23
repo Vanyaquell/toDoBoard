@@ -1,4 +1,6 @@
 import { createElement } from '../framework/render.js';
+import { AbstractComponent } from '../framework/view/abstract-component.js';
+
 
 function createTaskList(StatusType, StatusTitle) {
     return (`        
@@ -9,26 +11,17 @@ function createTaskList(StatusType, StatusTitle) {
     );
 }
 
-export default class TaskListComponent {
+export default class TaskListComponent extends AbstractComponent {
 
     constructor(StatusType, StatusTitle) {
+        super()
         this.StatusType = StatusType;
         this.StatusTitle = StatusTitle;
     }
-    getTemplate() {
+    get template() {
         return createTaskList(this.StatusType, this.StatusTitle);
     }
 
-    getElement() {
-        if (!this.element) {
-            this.element = createElement(this.getTemplate());
-        }
-        return this.element;
-    }
-
-    removeElement() {
-        this.element = null;
-    }
 
     // Метод для получения контейнера задач
     getTaskContainer() {

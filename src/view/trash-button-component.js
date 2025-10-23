@@ -1,4 +1,6 @@
 import { createElement } from '../framework/render.js';
+import { AbstractComponent } from '../framework/view/abstract-component.js';
+
 
 
 function createTrashButtonComponentTemplate() {
@@ -10,23 +12,10 @@ function createTrashButtonComponentTemplate() {
 }
 
 
-export default class TrashButtonComponent {
-    getTemplate() {
+export default class TrashButtonComponent extends AbstractComponent {
+    get template() {
         return createTrashButtonComponentTemplate();
     }
 
 
-    getElement() {
-        if (!this.element) {
-            this.element = createElement(this.getTemplate());
-        }
-
-
-        return this.element;
-    }
-
-
-    removeElement() {
-        this.element = null;
-    }
 }

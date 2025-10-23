@@ -9,7 +9,8 @@ const bodyContainer = document.querySelector('.board-app');
 const formContainer = document.querySelector('.wrapper');
 const boardContainer = document.querySelector('.wrapper');
 const tasksModel = new TasksModel();
-const tasksBoardPresenter = new TasksBoardPresenter(boardContainer, tasksModel,);
+const trashbutton = new TrashButtonComponent();
+const tasksBoardPresenter = new TasksBoardPresenter(boardContainer, tasksModel, trashbutton);
 
 
 
@@ -18,6 +19,3 @@ render(new FormAddTaskComponent(), formContainer);
 
 tasksBoardPresenter.init();
 
-const trashButtonContainer = document.querySelector('.trash-column');
-
-render(new TrashButtonComponent(), trashButtonContainer, RenderPosition.BEFOREEND);
