@@ -14,7 +14,8 @@ export default class TaskComponent extends AbstractComponent {
 
     constructor(task) {
         super()
-        this.task = task
+        this.task = task;
+        this.#afterCreateElement();
     }
 
 
@@ -22,6 +23,24 @@ export default class TaskComponent extends AbstractComponent {
     get template() {
         return createTaskComponentTemplate(this.task);
     }
+
+    #afterCreateElement() {
+        this.#makeTaskDraggable();
+    }
+
+    #makeTaskDraggable() {
+        this.element.setAttribute('draggable', true);
+
+        this.element.addEventListener('dragstart', (event) => {
+            event.dataTransfer.setData('text/plain', this.task.id);
+        });
+
+        this.element.addEventListener('drop', (event) => {
+            localStorage.setItem('preferId', this.task.id);
+        });
+    }
+
+
 
 
 }

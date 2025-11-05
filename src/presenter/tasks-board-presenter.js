@@ -59,8 +59,7 @@ export default class TasksBoardPresenter {
 
     #renderTasksList(taskListContainer) {
         for (let i = 0; i < Status.length; i++) {
-            this.#taskListComponent = new TaskListComponent(Status[i], StatusLabel[Status[i]]);
-
+            this.#taskListComponent = new TaskListComponent(Status[i], StatusLabel[Status[i]], this.#handleTaskDrop.bind(this));
             render(this.#taskListComponent, taskListContainer);
             const taskContainer = this.#taskListComponent.element.querySelector('.items-list');
             const taskList = this.tasks.filter(task => task.status === Status[i])
@@ -74,6 +73,11 @@ export default class TasksBoardPresenter {
             }
         }
     }
+
+    #handleTaskDrop(taskId, newStatus, preferId) {
+        this.#tasksModel.updateTaskStatus(taskId, newStatus, preferId);
+    }
+
     #renderTrashButton(taskContainer) {
         render(this.#trashButton, taskContainer, RenderPosition.BEFOREEND)
     }

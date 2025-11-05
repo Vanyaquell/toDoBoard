@@ -43,5 +43,16 @@ export default class TasksModel {
         this._notifyObservers();
     }
 
+    updateTaskStatus(taskId, newStatus, preferId) {
+        const task = this.#boardtasks.find(task => task.id === taskId);
+        this.#boardtasks = this.#boardtasks.filter(task => task.id !== taskId);
+        if (task) {
+            const currentTaskId = this.#boardtasks.findIndex(task => task.id === preferId);
+            this.#boardtasks.splice(currentTaskId, 0, task);
+            task.status = newStatus;
+            this._notifyObservers();
+        }
+    }
+
 
 }
