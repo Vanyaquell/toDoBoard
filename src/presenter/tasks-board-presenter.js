@@ -4,6 +4,8 @@ import TaskComponent from '../view/task-component.js';
 import { render, RenderPosition } from '../framework/render.js';
 import { Status, StatusLabel } from '../const.js';
 import PlugComponent from '../view/plug-component.js';
+import { UserAction } from '../const.js';
+import LoadingViewComponent from '../view/LoadingViewComponent.js';
 
 
 export default class TasksBoardPresenter {
@@ -33,20 +35,26 @@ export default class TasksBoardPresenter {
     }
 
 
-    createTask() {
+    async createTask() {
         const taskTitle = document.querySelector('.task-field').value.trim();
         if (!taskTitle) {
             return;
         }
-
-        this.#tasksModel.addTask(taskTitle);
-
-        document.querySelector('.task-field').value = '';
+        try {
+            await this.#tasksModel.addTask(taskTitle);
+            document.querySelector('.task-field').value = '';
+        } catch (err) {
+            console.error('Ошибка при создании задачи:', err);
+        }
     }
 
-    init() {
+    async init() {
+        const loadingComponent = new LoadingViewComponent();
+        render(loadingComponent, this.#boardContainer);
+        await this.#tasksModel.init();
+        loadingComponent.element.remove();
 
-
+        this.#clearBoard();
         this.#renderBoard();
 
     }
@@ -74,8 +82,13 @@ export default class TasksBoardPresenter {
         }
     }
 
-    #handleTaskDrop(taskId, newStatus, preferId) {
-        this.#tasksModel.updateTaskStatus(taskId, newStatus, preferId);
+    async #handleTaskDrop(taskId, newStatus, preferId) {
+        try {
+            await this.#tasksModel.updateTaskStatus(taskId, newStatus, preferId);
+        }
+        catch (err) {
+            console.error("Ошибка при обновлении статуса", err)
+        }
     }
 
     #renderTrashButton(taskContainer) {
@@ -85,19 +98,29 @@ export default class TasksBoardPresenter {
         render(new PlugComponent(), taskContainer)
     }
 
-    #handleModelChange() {
-        this.#clearBoard();
-        this.#renderBoard();
-        this.#clearButtonOff();
-    }
 
     #clearBoard() {
         this.#tasksBoardComponent.element.innerHTML = ''
     }
 
-    removeTask() {
-        const trashTasks = this.tasks.filter(task => task.status === 'trash');
-        this.#tasksModel.removeTask(trashTasks);
+    #handleModelChange(event, payload) {
+        switch (event) {
+            case UserAction.ADD_TASK:
+            case UserAction.UPDATE_TASK:
+            case UserAction.DELETE_TASK:
+                this.#clearBoard();
+                this.#renderBoard();
+                this.#clearButtonOff();
+                break;
+        }
+    }
+
+    async removeTask() {
+        try {
+            await this.#tasksModel.clearBasketTasks();
+        } catch (err) {
+            console.error('Ошибка при очистке корзины:', err);
+        }
     }
 
     #clearButtonOff() {
